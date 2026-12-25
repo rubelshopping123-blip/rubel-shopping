@@ -5,97 +5,325 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>রুবেল শপিং</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#183329}
-header{background:#087c52;color:white;text-align:center;padding:25px 12px}
-header h1{margin:0;font-size:30px}
-header p{margin:8px 0 0}
-h2{text-align:center;color:#087c52}
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px;max-width:750px;margin:auto}
-.product{background:white;border-radius:12px;padding:14px;text-align:center;box-shadow:0 2px 8px #0001}
-.photo{height:115px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:55px;background:#e9f3ed}
-.product h3{margin:10px 0 5px}
-.price{color:#087c52;font-weight:bold}
-.order{background:white;margin:15px auto;padding:18px;border-radius:12px;max-width:500px}
-input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccc;border-radius:7px;font-size:16px}
-label{font-weight:bold}
-button{background:#087c52;color:white;border:0;padding:12px 18px;border-radius:8px;font-size:16px;cursor:pointer}
-footer{text-align:center;background:#087c52;color:white;padding:18px;margin-top:25px}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f7f5;
+ color:#183329;
+}
+
+header{
+ background:linear-gradient(135deg,#087c52,#064d38);
+ color:white;
+ text-align:center;
+ padding:30px 15px;
+}
+
+header h1{font-size:30px;margin:0}
+header p{margin:9px 0}
+
+.tag{
+ display:inline-block;
+ background:#ffffff25;
+ padding:7px 15px;
+ border-radius:20px;
+}
+
+h2{
+ text-align:center;
+ color:#087c52;
+ margin:25px 0 15px;
+}
+
+.products{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:13px;
+ padding:12px;
+ max-width:850px;
+ margin:auto;
+}
+
+.product{
+ background:white;
+ border-radius:14px;
+ padding:10px;
+ text-align:center;
+ box-shadow:0 3px 12px #0001;
+}
+
+.photo{
+ height:165px;
+ background:#e9f3ed;
+ border-radius:10px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+}
+
+.photo img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.fallback{
+ font-size:55px;
+}
+
+.product h3{
+ font-size:16px;
+ margin:12px 0 5px;
+}
+
+.price{
+ color:#087c52;
+ font-weight:bold;
+ font-size:18px;
+}
+
+.product button{
+ width:100%;
+ margin-bottom:5px;
+}
+
+.order{
+ background:white;
+ margin:20px auto;
+ padding:20px;
+ border-radius:14px;
+ max-width:500px;
+ width:calc(100% - 24px);
+ box-shadow:0 3px 12px #0001;
+}
+
+label{
+ display:block;
+ font-weight:bold;
+ margin-top:10px;
+}
+
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ margin:7px 0;
+ border:1px solid #ccc;
+ border-radius:8px;
+ font-size:16px;
+}
+
+button{
+ background:#087c52;
+ color:white;
+ border:0;
+ padding:13px;
+ border-radius:8px;
+ font-size:16px;
+ cursor:pointer;
+}
+
+.total{
+ background:#e9f7ef;
+ color:#087c52;
+ padding:15px;
+ border-radius:9px;
+ text-align:center;
+ font-size:20px;
+ font-weight:bold;
+ margin:12px 0;
+}
+
+.submit{
+ width:100%;
+ background:#128c48;
+ font-weight:bold;
+ margin-top:12px;
+}
+
+footer{
+ background:#064d38;
+ color:white;
+ text-align:center;
+ padding:22px;
+ margin-top:30px;
+}
+
+@media(min-width:650px){
+ .products{grid-template-columns:repeat(4,1fr)}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>🛍️ রুবেল শপিং</h1>
-<p>আপনার পছন্দের পোশাক এখন ঘরে বসেই অর্ডার করুন</p>
-<p>📍 সোনাপুর, কাঁচপুর, সোনারগাঁ, নারায়ণগঞ্জ</p>
+ <h1>🛍️ রুবেল শপিং</h1>
+ <p>আপনার পছন্দের পোশাক এখন ঘরে বসেই অর্ডার করুন</p>
+ <p class="tag">📍 সোনাপুর, কাঁচপুর, সোনারগাঁ, নারায়ণগঞ্জ</p>
 </header>
-<h2>আমাদের পণ্যসমূহ</h2>
+
+<h2>🌸 আমাদের পণ্যসমূহ</h2>
+
 <section class="products">
+
 <div class="product">
-<div class="photo">👗</div>
-<h3>হলুদ থ্রি-পিস</h3>
-<p class="price">১,২৬০ টাকা</p>
+ <div class="photo">
+  <img src="images/holud.jpg"
+  alt="হলুদ থ্রি-পিস"
+  onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+  <span class="fallback" style="display:none">👗</span>
+ </div>
+ <h3>হলুদ থ্রি-পিস</h3>
+ <p class="price">১,২৬০ টাকা</p>
+ <button onclick="choose(0)">অর্ডার করুন</button>
 </div>
+
 <div class="product">
-<div class="photo">🥻</div>
-<h3>কালো শাড়ি</h3>
-<p class="price">১,৮৬০ টাকা</p>
+ <div class="photo">
+  <img src="images/kalo.jpg"
+  alt="কালো শাড়ি"
+  onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+  <span class="fallback" style="display:none">🥻</span>
+ </div>
+ <h3>কালো শাড়ি</h3>
+ <p class="price">১,৮৬০ টাকা</p>
+ <button onclick="choose(1)">অর্ডার করুন</button>
 </div>
+
 <div class="product">
-<div class="photo">👚</div>
-<h3>ধূসর পোশাক</h3>
-<p class="price">৪৬০ টাকা</p>
+ <div class="photo">
+  <img src="images/dhusor.jpg"
+  alt="ধূসর পোশাক"
+  onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+  <span class="fallback" style="display:none">👚</span>
+ </div>
+ <h3>ধূসর পোশাক</h3>
+ <p class="price">৪৬০ টাকা</p>
+ <button onclick="choose(2)">অর্ডার করুন</button>
 </div>
+
 <div class="product">
-<div class="photo">🤍</div>
-<h3>সাদা পোশাক</h3>
-<p class="price">৪৬০ টাকা</p>
+ <div class="photo">
+  <img src="images/sada.jpg"
+  alt="সাদা পোশাক"
+  onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+  <span class="fallback" style="display:none">🤍</span>
+ </div>
+ <h3>সাদা পোশাক</h3>
+ <p class="price">৪৬০ টাকা</p>
+ <button onclick="choose(3)">অর্ডার করুন</button>
 </div>
+
 </section>
-<h2>অর্ডার করুন</h2>
+
+<h2>🛒 অর্ডার ফরম</h2>
+
 <form class="order" onsubmit="sendOrder(event)">
+
 <label>আপনার নাম</label>
-<input id="name" required placeholder="নাম লিখুন">
+<input id="name" required placeholder="আপনার নাম লিখুন">
+
 <label>মোবাইল নম্বর</label>
-<input id="phone" required placeholder="মোবাইল নম্বর লিখুন">
+<input id="phone" type="tel" required placeholder="মোবাইল নম্বর লিখুন">
+
 <label>পণ্য নির্বাচন করুন</label>
-<select id="product">
-<option value="হলুদ থ্রি-পিস - ১২৬০ টাকা">হলুদ থ্রি-পিস — ১,২৬০ টাকা</option>
-<option value="কালো শাড়ি - ১৮৬০ টাকা">কালো শাড়ি — ১,৮৬০ টাকা</option>
-<option value="ধূসর পোশাক - ৪৬০ টাকা">ধূসর পোশাক — ৪৬০ টাকা</option>
-<option value="সাদা পোশাক - ৪৬০ টাকা">সাদা পোশাক — ৪৬০ টাকা</option>
+<select id="product" onchange="calculate()">
+ <option value="0">হলুদ থ্রি-পিস — ১,২৬০ টাকা</option>
+ <option value="1">কালো শাড়ি — ১,৮৬০ টাকা</option>
+ <option value="2">ধূসর পোশাক — ৪৬০ টাকা</option>
+ <option value="3">সাদা পোশাক — ৪৬০ টাকা</option>
 </select>
+
 <label>পরিমাণ</label>
-<input id="qty" type="number" min="1" value="1" required>
+<input id="qty" type="number" min="1" value="1"
+required oninput="calculate()">
+
+<div class="total">
+ মোট মূল্য: <span id="total">১,২৬০</span> টাকা
+</div>
+
 <label>সম্পূর্ণ ঠিকানা</label>
-<textarea id="address" required placeholder="আপনার ঠিকানা লিখুন"></textarea>
+<textarea id="address" required
+placeholder="আপনার সম্পূর্ণ ঠিকানা লিখুন"></textarea>
+
 <label>পেমেন্ট পদ্ধতি</label>
 <select id="payment">
-<option>ক্যাশ অন ডেলিভারি</option>
-<option>বিকাশ</option>
-<option>নগদ</option>
-<option>ব্যাংক</option>
+ <option>ক্যাশ অন ডেলিভারি</option>
+ <option>বিকাশ</option>
+ <option>নগদ</option>
+ <option>ব্যাংক</option>
 </select>
-<button type="submit">WhatsApp-এ অর্ডার করুন</button>
+
+<button class="submit" type="submit">
+ 📲 WhatsApp-এ অর্ডার করুন
+</button>
+
 </form>
+
 <footer>
-<p>রুবেল শপিং</p>
-<p>অর্ডার ও যোগাযোগ: 01756622961</p>
-<p>সারা বাংলাদেশে ডেলিভারি</p>
+ <h3>🛍️ রুবেল শপিং</h3>
+ <p>অর্ডার ও যোগাযোগ: 01756622961</p>
+ <p>সারা বাংলাদেশে ডেলিভারি</p>
+ <p>আপনার কেনাকাটায় আমাদের পাশে থাকার জন্য ধন্যবাদ ❤️</p>
 </footer>
+
 <script>
-function sendOrder(e){
-e.preventDefault();
-let msg="নতুন অর্ডার%0A"+
-"নাম: "+encodeURIComponent(document.getElementById("name").value)+"%0A"+
-"মোবাইল: "+encodeURIComponent(document.getElementById("phone").value)+"%0A"+
-"পণ্য: "+encodeURIComponent(document.getElementById("product").value)+"%0A"+
-"পরিমাণ: "+document.getElementById("qty").value+"%0A"+
-"ঠিকানা: "+encodeURIComponent(document.getElementById("address").value)+"%0A"+
-"পেমেন্ট: "+encodeURIComponent(document.getElementById("payment").value);
-window.open("https://wa.me/8801756622961?text="+msg,"_blank");
+const prices=[1260,1860,460,460];
+
+const names=[
+ "হলুদ থ্রি-পিস",
+ "কালো শাড়ি",
+ "ধূসর পোশাক",
+ "সাদা পোশাক"
+];
+
+function choose(index){
+ document.getElementById("product").value=index;
+ calculate();
+ document.querySelector(".order").scrollIntoView({
+  behavior:"smooth"
+ });
 }
+
+function calculate(){
+ let index=Number(document.getElementById("product").value);
+ let qty=Math.max(1,Number(document.getElementById("qty").value)||1);
+ let total=prices[index]*qty;
+
+ document.getElementById("total").innerText=
+ total.toLocaleString("en-IN");
+}
+
+function sendOrder(e){
+ e.preventDefault();
+
+ let index=Number(document.getElementById("product").value);
+ let qty=Number(document.getElementById("qty").value);
+ let total=prices[index]*qty;
+
+ let msg=
+ "নতুন অর্ডার - রুবেল শপিং\n"+
+ "নাম: "+document.getElementById("name").value+"\n"+
+ "মোবাইল: "+document.getElementById("phone").value+"\n"+
+ "পণ্য: "+names[index]+"\n"+
+ "পরিমাণ: "+qty+"\n"+
+ "মোট মূল্য: "+total+" টাকা\n"+
+ "ঠিকানা: "+document.getElementById("address").value+"\n"+
+ "পেমেন্ট: "+document.getElementById("payment").value;
+
+ let url="https://wa.me/8801756622961?text="+
+ encodeURIComponent(msg);
+
+ window.open(url,"_blank");
+}
+
+calculate();
 </script>
+
 </body>
 </html>
